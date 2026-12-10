@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>verifieds</title>
+<meta name="description" content="live registry of roblox accounts holding the verified badge">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="badge.png">
+<meta name="theme-color" content="#3f8cf2">
+<meta property="og:title" content="verifieds">
+<meta property="og:description" content="live registry of roblox accounts holding the verified badge">
+<meta property="og:image" content="https://verifieds.pages.dev/og-4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://verifieds.pages.dev/og-4.png">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <img src="badge.png" alt="">
+    <span>verifieds</span>
+  </a>
+  <nav>
+    <a href="#directory">registry</a>
+    <a href="#changes">changes</a>
+    <a href="#about">about</a>
+  </nav>
+  <input type="search" id="search" placeholder="search by username or display name" autocomplete="off">
+</header>
+
+<div class="page" id="top">
+  <section class="banner">
+    <div>
+      <h1><span id="stat-tracked">0</span> verified accounts</h1>
+      <p>roblox accounts that hold the verified badge right now</p>
+    </div>
+    <dl class="stats">
+      <div><dt>added today</dt><dd id="stat-today">0</dd></div>
+      <div><dt>added this week</dt><dd id="stat-week">0</dd></div>
+      <div><dt>removed today</dt><dd id="stat-removed">0</dd></div>
+    </dl>
+  </section>
+
+  <div class="cols">
+    <main id="directory">
+      <div class="head">
+        <h2>registry</h2>
+        <div class="pager" id="pager-top"></div>
+      </div>
+      <div class="grid" id="rows"></div>
+      <div class="spinner" role="status" aria-label="loading accounts"></div>
+      <div class="empty" id="empty" hidden>no accounts match</div>
+      <div class="pager" id="pager-bottom"></div>
+    </main>
+
+    <aside class="rail">
+      <section class="panel" id="changes">
+        <h2>recent changes</h2>
+        <div id="changes-list"></div>
+        <div class="spinner" role="status" aria-label="loading changes"></div>
+        <div class="empty" id="changes-empty" hidden>no changes recorded yet</div>
+      </section>
+
+      <section class="panel" id="about">
+        <h2>about</h2>
+        <div class="about-text">
+          <p>verifieds only lists roblox accounts that currently hold the verified badge</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<dialog class="profile" id="profile" tabindex="-1">
+  <div class="profile-head">
+    <span class="name-text" id="profile-name"></span>
+    <img class="verified-badge" src="badge.png" alt="verified">
+    <button id="profile-close" aria-label="close">close</button>
+  </div>
+  <div class="profile-body" id="profile-body"></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
